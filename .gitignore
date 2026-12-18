@@ -1,0 +1,16 @@
+# Ambiente Python e caches
+.venv/
+__pycache__/
+*.pyc
+
+# Dados pessoais (NUNCA subir: token, login do YouTube, configurações)
+.env
+config.json
+*.tmp
+cookies.txt
+cookies_youtube.txt
+perfil_youtube/
+
+# Instalador gerado (vai nas Releases do GitHub)
+dist/
+*.exe

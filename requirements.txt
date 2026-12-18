@@ -1,0 +1,18 @@
+discord.py[voice]>=2.7.1
+# davey 0.2 deixa o áudio mudo com o discord.py 2.7.1 — manter abaixo de 0.2
+davey>=0.1.6,<0.2
+yt-dlp[default,curl-cffi]
+sounddevice
+numpy
+spotipy
+# FFmpeg e Deno vêm prontos por estes pacotes (nada para instalar à parte)
+imageio-ffmpeg
+deno
+# Ícone na bandeja
+pystray
+pillow
+# Capturar o som de um programa (ex.: navegador) — só Windows 10 2004+ / 11
+capture-system-or-process-audio; sys_platform == "win32"
+psutil
+# Atalhos com o ícone do bot (barra de tarefas)
+pywin32; sys_platform == "win32"
