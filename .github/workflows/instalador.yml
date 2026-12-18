@@ -23,12 +23,27 @@ jobs:
   instalador:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Instalar NSIS (se faltar)
         shell: pwsh
         run: |
-          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+          function Achar-Makensis {
+            $candidatos = @("${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe",
+                            "$env:ChocolateyInstall\bin\makensis.exe")
+            $cmd = Get-Command makensis -ErrorAction SilentlyContinue
+            if ($cmd) { $candidatos = @($cmd.Source) + $candidatos }
+            return $candidatos | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          }
+          $mk = Achar-Makensis
+          if (-not $mk) {
+            choco install nsis -y --no-progress
+            $mk = Achar-Makensis
+          }
+          if (-not $mk) { Write-Output "::error::makensis não encontrado depois de instalar o NSIS"; exit 1 }
+          Write-Output "NSIS: $mk"
+          & $mk /VERSION
+          "MAKENSIS=$mk" >> $env:GITHUB_ENV
 
       - name: Ler a versão
         id: versao
@@ -39,7 +54,15 @@ jobs:
 
       - name: Gerar o instalador
         shell: pwsh
-        run: '& "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V2 instalador\instalador.nsi'
+        run: |
+          $saida = & $env:MAKENSIS /V3 instalador\instalador.nsi 2>&1
+          $codigo = $LASTEXITCODE
+          $saida | ForEach-Object { Write-Output $_ }
+          if ($codigo -ne 0) {
+            # mostra o fim do log como anotações (aparecem no resumo da execução)
+            $saida | Select-Object -Last 12 | ForEach-Object { Write-Output "::error::$_" }
+            exit $codigo
+          }
 
       - name: Guardar o instalador (aba Actions)
         uses: actions/upload-artifact@v4
