@@ -1,10 +1,19 @@
 name: Gerar instalador
 
-# Roda quando uma versão é marcada (ex.: git tag v1.0.1 && git push --tags)
-# ou manualmente na aba Actions.
+# Roda a cada envio para a branch main que mude o programa (ou manualmente, na aba Actions).
+# A versão vem de VERSAO em instalador/instalador.nsi: para lançar uma versão nova, aumente esse número.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths:
+      - "*.py"
+      - "*.pyw"
+      - "*.bat"
+      - "*.ico"
+      - "requirements.txt"
+      - "LEIAME.md"
+      - "instalador/**"
+      - ".github/workflows/instalador.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +30,13 @@ jobs:
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
 
+      - name: Ler a versão
+        id: versao
+        shell: pwsh
+        run: |
+          $linha = Select-String -Path instalador\instalador.nsi -Pattern '!define VERSAO\s+"([^"]+)"'
+          "numero=$($linha.Matches[0].Groups[1].Value)" >> $env:GITHUB_OUTPUT
+
       - name: Gerar o instalador
         shell: pwsh
         run: '& "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V2 instalador\instalador.nsi'
@@ -32,10 +48,12 @@ jobs:
           path: instalador/Instalar Raimundinho Discord Sound.exe
 
       - name: Publicar nas Releases
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Raimundinho Discord Sound ${{ github.ref_name }}
+          tag_name: v${{ steps.versao.outputs.numero }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          name: Raimundinho Discord Sound ${{ steps.versao.outputs.numero }}
           files: instalador/Instalar Raimundinho Discord Sound.exe
           body: |
             Baixe **Instalar Raimundinho Discord Sound.exe** abaixo, em *Assets*, e abra o arquivo.

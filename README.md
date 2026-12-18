@@ -14,7 +14,7 @@ Bot de áudio e música para Discord, com painel de controle para Windows.
 
 ## Instalar
 
-1. Baixe **`Instalar Raimundinho Discord Sound.exe`** na página de [Releases](../../releases/latest).
+1. Baixe **`Instalar Raimundinho Discord Sound.exe`** na página de [Releases](../../releases/latest), em *Assets*.
 2. Abra o arquivo e siga o assistente. Não precisa ser administrador. Ele baixa o Python e os componentes sozinho.
    - Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo**. O aviso aparece porque o instalador não tem assinatura digital paga.
 3. Abra o **Raimundinho Discord Sound**, cole o token do bot em **Configurações** e clique em **Ligar bot**.
@@ -47,3 +47,5 @@ makensis instalador/instalador.nsi
 O arquivo `Instalar Raimundinho Discord Sound.exe` é criado na pasta `instalador`.
 
 **Nunca suba** `.env`, `config.json`, `cookies*.txt` nem a pasta `perfil_youtube/`. Eles têm o token do bot e o login do YouTube. O `.gitignore` já bloqueia esses arquivos.
+
+**Lançar uma versão nova:** aumente `VERSAO` em `instalador/instalador.nsi` (ex.: `1.0.1`) e envie para a branch `main`. O GitHub Actions gera o instalador no Windows e publica a Release `v1.0.1` sozinho.
