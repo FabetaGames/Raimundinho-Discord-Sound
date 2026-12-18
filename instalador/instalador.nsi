@@ -6,11 +6,11 @@ RequestExecutionLevel user
 !define APP      "Raimundinho Discord Sound"
 !define APPKEY   "RaimundinhoDiscordSound"
 !define VERSAO   "1.0.0"
-!define FONTE    ".."
+!define FONTE    "${__FILEDIR__}/.."
 !define UNINST   "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPKEY}"
 
 Name "${APP}"
-OutFile "Instalar Raimundinho Discord Sound.exe"
+OutFile "${__FILEDIR__}/Instalar Raimundinho Discord Sound.exe"
 InstallDir "$LOCALAPPDATA\Programs\${APP}"
 InstallDirRegKey HKCU "Software\${APPKEY}" "Pasta"
 BrandingText "${APP} ${VERSAO}"
