@@ -41,7 +41,8 @@ O guia completo (criar o bot no Discord, cabos virtuais, comandos e problemas co
 **Gerar o instalador:** instale o [NSIS 3](https://nsis.sourceforge.io/) e rode:
 
 ```
-makensis instalador/instalador.nsi
+cd instalador
+makensis instalador.nsi
 ```
 
 O arquivo `Instalar Raimundinho Discord Sound.exe` é criado na pasta `instalador`.

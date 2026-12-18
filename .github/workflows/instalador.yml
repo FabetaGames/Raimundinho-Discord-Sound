@@ -55,7 +55,8 @@ jobs:
       - name: Gerar o instalador
         shell: pwsh
         run: |
-          $saida = & $env:MAKENSIS /V3 instalador\instalador.nsi 2>&1
+          $script = Join-Path $env:GITHUB_WORKSPACE "instalador\instalador.nsi"   # caminho completo
+          $saida = & $env:MAKENSIS /V3 $script 2>&1
           $codigo = $LASTEXITCODE
           $saida | ForEach-Object { Write-Output $_ }
           if ($codigo -ne 0) {

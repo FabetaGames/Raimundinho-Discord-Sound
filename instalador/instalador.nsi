@@ -6,11 +6,16 @@ RequestExecutionLevel user
 !define APP      "Raimundinho Discord Sound"
 !define APPKEY   "RaimundinhoDiscordSound"
 !define VERSAO   "1.0.0"
-!define FONTE    "${__FILEDIR__}/.."
+!ifdef NSIS_WIN32_MAKENSIS
+  !define S "\"            ; separador de pastas do Windows
+!else
+  !define S "/"
+!endif
+!define FONTE    "${__FILEDIR__}${S}.."
 !define UNINST   "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPKEY}"
 
 Name "${APP}"
-OutFile "${__FILEDIR__}/Instalar Raimundinho Discord Sound.exe"
+OutFile "${__FILEDIR__}${S}Instalar Raimundinho Discord Sound.exe"
 InstallDir "$LOCALAPPDATA\Programs\${APP}"
 InstallDirRegKey HKCU "Software\${APPKEY}" "Pasta"
 BrandingText "${APP} ${VERSAO}"
@@ -25,8 +30,8 @@ VIAddVersionKey /LANG=1046 "LegalCopyright" "Uso pessoal"
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 
-!define MUI_ICON   "${FONTE}/icone.ico"
-!define MUI_UNICON "${FONTE}/icone.ico"
+!define MUI_ICON   "${FONTE}${S}icone.ico"
+!define MUI_UNICON "${FONTE}${S}icone.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Bem-vindo ao ${APP}"
 !define MUI_WELCOMEPAGE_TEXT "Este assistente instala o ${APP}: o bot de áudio e música para o Discord, com o painel de controle.$\r$\n$\r$\nNa instalação, o Python e os componentes do bot são baixados automaticamente (precisa de internet e leva alguns minutos na primeira vez). Uma janela preta vai mostrar o progresso — é normal.$\r$\n$\r$\nNão precisa ser administrador."
@@ -77,13 +82,13 @@ Section "Instalar"
   !insertmacro FecharApp
 
   SetOutPath "$INSTDIR"
-  File "${FONTE}/bot.py"
-  File "${FONTE}/comum.py"
-  File "${FONTE}/painel.pyw"
-  File "${FONTE}/requirements.txt"
-  File "${FONTE}/ABRIR_PAINEL.bat"
-  File "${FONTE}/LEIAME.md"
-  File "${FONTE}/icone.ico"
+  File "${FONTE}${S}bot.py"
+  File "${FONTE}${S}comum.py"
+  File "${FONTE}${S}painel.pyw"
+  File "${FONTE}${S}requirements.txt"
+  File "${FONTE}${S}ABRIR_PAINEL.bat"
+  File "${FONTE}${S}LEIAME.md"
+  File "${FONTE}${S}icone.ico"
   Delete "$INSTDIR\.venv\requirements.ok"   ; força conferir os componentes desta versão
 
   DetailPrint "Preparando o Python e os componentes do bot (pode levar alguns minutos)..."
